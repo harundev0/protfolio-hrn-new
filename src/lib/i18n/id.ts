@@ -261,7 +261,7 @@ const id: typeof en = {
           company: 'Universitas Subang',
           tag: 'Pendidikan',
           deliverables: [
-            'IPK 3.65 / 4.00.',
+            'IPK 3.58 / 4.00.',
             'Sertifikasi: UI/UX Design, Build With Angga (BWA).',
             'Sertifikasi: HTML, CSS, JavaScript dan Node.js, Udemy.'
           ]

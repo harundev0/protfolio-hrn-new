@@ -262,7 +262,7 @@ const deCH: typeof en = {
           company: 'University of Subang',
           tag: 'Ausbildung',
           deliverables: [
-            'Notendurchschnitt (GPA) 3.65 / 4.00.',
+            'Notendurchschnitt (GPA) 3.58 / 4.00.',
             'Zertifikat: UI/UX Design, Build With Angga (BWA).',
             'Zertifikat: HTML, CSS, JavaScript und Node.js, Udemy.'
           ]

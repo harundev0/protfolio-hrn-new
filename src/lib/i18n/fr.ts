@@ -262,7 +262,7 @@ const fr: typeof en = {
           company: 'University of Subang',
           tag: 'Formation',
           deliverables: [
-            'Moyenne (GPA) 3,65 / 4,00.',
+            'Moyenne (GPA) 3,58 / 4,00.',
             'Certification : UI/UX Design, Build With Angga (BWA).',
             'Certification : HTML, CSS, JavaScript et Node.js, Udemy.'
           ]

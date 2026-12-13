@@ -260,7 +260,7 @@ const en = {
           company: 'University of Subang',
           tag: 'Education',
           deliverables: [
-            'GPA 3.65 / 4.00.',
+            'GPA 3.58 / 4.00.',
             'Certification: UI/UX Design, Build With Angga (BWA).',
             'Certification: HTML, CSS, JavaScript and Node.js, Udemy.'
           ]

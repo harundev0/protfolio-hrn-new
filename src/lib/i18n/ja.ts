@@ -261,7 +261,7 @@ const ja: typeof en = {
           company: 'University of Subang',
           tag: '学歴',
           deliverables: [
-            'GPA 3.65 / 4.00。',
+            'GPA 3.58 / 4.00。',
             '資格：UI/UX Design（Build With Angga / BWA）。',
             '資格：HTML、CSS、JavaScript、Node.js（Udemy）。'
           ]
