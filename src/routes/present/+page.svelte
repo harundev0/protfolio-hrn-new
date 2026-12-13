@@ -56,7 +56,10 @@
   }
 
   function onKey(e: KeyboardEvent) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; // leave browser shortcuts (Ctrl+F, Alt+←) alone
     if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select')) return;
+    // Space/Enter on a focused button or link already fire its click; handling them here too would act twice
+    if ((e.key === ' ' || e.key === 'Enter') && e.target instanceof HTMLElement && e.target.closest('button, a')) return;
     // arrows, space and PageUp/PageDown cover keyboards and presentation clickers
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) go(index + 1);
     else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) go(index - 1);
@@ -70,6 +73,7 @@
 
   // Tap or click: left third goes back, the rest goes forward
   function onStageClick(e: MouseEvent) {
+    if (e.detail === 0) return go(index + 1); // keyboard-activated click has no pointer position
     const r = stage.getBoundingClientRect();
     go(e.clientX - r.left < r.width / 3 ? index - 1 : index + 1);
   }
@@ -158,6 +162,9 @@
       </div>
     {/if}
   </div>
+  <!-- Hydration waits for first paint (hooks.server.ts), so show the #n slide from a shared link before it, not slide 1 first.
+       Inline scripts are hashed into the CSP by hooks.server.ts. -->
+  {@html `<script>(function(){var n=parseInt(location.hash.slice(1),10);if(!(n>1&&n<=${COUNT}))return;var im=document.currentScript.previousElementSibling.querySelectorAll('img');im[0].classList.replace('opacity-100','opacity-0');im[n-1].classList.replace('opacity-0','opacity-100')})()</` + `script>`}
 
   <div class="flex items-center justify-between gap-3 font-mono text-[11px] font-bold tracking-[0.12em] uppercase text-black/55 dark:text-white/55">
     <button onclick={() => go(index - 1)} disabled={index === 0} class="flex items-center gap-1.5 px-3 py-2 border border-black/10 dark:border-white/10 hover:text-black dark:hover:text-white disabled:opacity-40 cursor-pointer disabled:cursor-default">
