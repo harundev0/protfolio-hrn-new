@@ -7,11 +7,10 @@
   const i18n = getI18n();
   let t = $derived(i18n.t.present);
 
-  // Slides are the portfolio deck pages (static/deck), rendered from Project-pribadi/portfolio-pdf
+  // Slides are the portfolio deck pages (static/deck), rendered light and dark from Project-pribadi/portfolio-pdf
   const COUNT = 6;
-  const slides = Array.from({ length: COUNT }, (_, i) => `/deck/slide-${i + 1}.webp`);
-  const pptx = '/deck/Harun-Bahrudin-Portfolio.pptx';
-  const pdf = '/deck/Harun-Bahrudin-Portfolio.pdf';
+  const slides = Array.from({ length: COUNT }, (_, i) => `/deck/slide-${i + 1}`);
+  const file = (ext: string, dark: boolean) => `/deck/Harun-Bahrudin-Portfolio${dark ? '-Dark' : ''}.${ext}`;
 
   let index = $state(0);
   let presenting = $state(false);
@@ -103,11 +102,6 @@
 
 <svelte:window onkeydown={onKey} />
 
-<svelte:head>
-  <!-- the next slide is fetched ahead so advancing never waits on the network -->
-  {#if index + 1 < COUNT}<link rel="prefetch" as="image" href={slides[index + 1]} />{/if}
-</svelte:head>
-
 <section class="w-full max-w-[1400px] mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col gap-4">
   <header class="flex flex-wrap items-end justify-between gap-3">
     <div>
@@ -118,10 +112,18 @@
       <button onclick={startPresenting} class="flex items-center gap-1.5 px-3 py-2 bg-black text-white dark:bg-white dark:text-black hover:opacity-85 transition-opacity cursor-pointer">
         <Icon name="Play" class="w-3.5 h-3.5" />{t.start}
       </button>
-      <a href={pptx} download class="flex items-center gap-1.5 px-3 py-2 border-l border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+      <!-- downloads match the theme on screen -->
+      <a href={file('pptx', false)} download class="flex items-center gap-1.5 px-3 py-2 border-l border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors dark:hidden">
         <Icon name="DownloadSimple" class="w-3.5 h-3.5" />PPTX
       </a>
-      <a href={pdf} download class="flex items-center gap-1.5 px-3 py-2 border-l border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+      <a href={file('pptx', true)} download class="hidden dark:flex items-center gap-1.5 px-3 py-2 border-l border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+        <Icon name="DownloadSimple" class="w-3.5 h-3.5" />PPTX
+      </a>
+      <!-- downloads match the theme on screen -->
+      <a href={file('pdf', false)} download class="flex items-center gap-1.5 px-3 py-2 border-l border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors dark:hidden">
+        <Icon name="DownloadSimple" class="w-3.5 h-3.5" />PDF
+      </a>
+      <a href={file('pdf', true)} download class="hidden dark:flex items-center gap-1.5 px-3 py-2 border-l border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
         <Icon name="DownloadSimple" class="w-3.5 h-3.5" />PDF
       </a>
       <button onclick={share} class="flex items-center gap-1.5 px-3 py-2 border-l border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer" aria-live="polite">
@@ -135,23 +137,18 @@
     bind:this={stage}
     class={presenting
       ? 'fixed inset-0 z-[70] bg-black flex items-center justify-center select-none'
-      : 'relative w-full max-w-[calc((100dvh-14rem)*1.415)] mx-auto aspect-[2339/1653] border border-black/10 dark:border-white/10 bg-white select-none'}
+      : 'relative w-full max-w-[calc((100dvh-14rem)*1.415)] mx-auto aspect-[2339/1653] border border-black/10 dark:border-white/10 bg-paper dark:bg-ink select-none'}
     role="region"
     aria-roledescription="carousel"
     aria-label={t.title}
   >
     <button class="absolute inset-0 w-full h-full cursor-pointer" onclick={onStageClick} ontouchstart={onTouchStart} ontouchend={onTouchEnd} aria-label={t.next}>
       {#each slides as src, i}
-        <img
-          {src}
-          alt="{t.slide} {i + 1} / {COUNT}"
-          width="1920"
-          height="1357"
-          loading={i === 0 ? 'eager' : 'lazy'}
-          decoding="async"
-          class="absolute inset-0 w-full h-full object-contain transition-opacity duration-200 {i === index ? 'opacity-100' : 'opacity-0'}"
-          aria-hidden={i !== index}
-        />
+        <!-- light and dark render of the same slide; the hidden one is display:none, so lazy loading skips it -->
+        <div data-slide class="absolute inset-0 transition-opacity duration-200 {i === index ? 'opacity-100' : 'opacity-0'}" aria-hidden={i !== index}>
+          <img src="{src}.webp" alt="{t.slide} {i + 1} / {COUNT}" width="1920" height="1357" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" class="w-full h-full object-contain dark:hidden" />
+          <img src="{src}-dark.webp" alt="{t.slide} {i + 1} / {COUNT}" width="1920" height="1357" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" class="w-full h-full object-contain hidden dark:block" />
+        </div>
       {/each}
     </button>
 
@@ -164,7 +161,7 @@
   </div>
   <!-- Hydration waits for first paint (hooks.server.ts), so show the #n slide from a shared link before it, not slide 1 first.
        Inline scripts are hashed into the CSP by hooks.server.ts. -->
-  {@html `<script>(function(){var n=parseInt(location.hash.slice(1),10);if(!(n>1&&n<=${COUNT}))return;var im=document.currentScript.previousElementSibling.querySelectorAll('img');im[0].classList.replace('opacity-100','opacity-0');im[n-1].classList.replace('opacity-0','opacity-100')})()</` + `script>`}
+  {@html `<script>(function(){var n=parseInt(location.hash.slice(1),10);if(!(n>1&&n<=${COUNT}))return;var im=document.currentScript.previousElementSibling.querySelectorAll('[data-slide]');im[0].classList.replace('opacity-100','opacity-0');im[n-1].classList.replace('opacity-0','opacity-100')})()</` + `script>`}
 
   <div class="flex items-center justify-between gap-3 font-mono text-[11px] font-bold tracking-[0.12em] uppercase text-black/55 dark:text-white/55">
     <button onclick={() => go(index - 1)} disabled={index === 0} class="flex items-center gap-1.5 px-3 py-2 border border-black/10 dark:border-white/10 hover:text-black dark:hover:text-white disabled:opacity-40 cursor-pointer disabled:cursor-default">
