@@ -46,9 +46,10 @@
   let mobileMenuOpen = $state(false);
 
   let isAboutPage = $derived(page.url.pathname === '/about');
+  let isPresentPage = $derived(page.url.pathname === '/present');
   let caseIndex = $derived(page.error ? -1 : workIndex(page.params.slug));
   let caseItem = $derived(caseIndex >= 0 ? t.work.items[caseIndex] : null);
-  let metaTitle = $derived(page.error ? t.error.title : caseItem ? `${caseItem.name} (${caseItem.kind}) — ${site.name}` : isAboutPage ? t.meta.aboutTitle : t.meta.title);
+  let metaTitle = $derived(page.error ? t.error.title : caseItem ? `${caseItem.name} (${caseItem.kind}) — ${site.name}` : isAboutPage ? t.meta.aboutTitle : isPresentPage ? `${t.present.title} — ${site.name}` : t.meta.title);
   let metaDesc = $derived(caseItem ? caseItem.desc : isAboutPage ? t.meta.aboutDescription : t.meta.description);
   let noindex = $derived(!!page.error);
   let canonical = $derived(localeUrl(page.url.origin, page.url.pathname, lang));
@@ -87,7 +88,7 @@
   });
 
   // Active nav id derived from route or scroll
-  let activeNav = $derived(isAboutPage ? 'about' : caseItem ? 'work' : scrollSection);
+  let activeNav = $derived(isAboutPage ? 'about' : isPresentPage ? 'present' : caseItem ? 'work' : scrollSection);
 
   let navLinks = $derived([
     { href: '/', id: 'hero', label: t.nav.home },
@@ -297,6 +298,16 @@
             </a>
           </li>
         {/if}
+        <li class="flex items-stretch">
+          <a
+            href="/present"
+            class="group flex h-full items-center px-2 xl:px-3 font-mono text-[11px] font-bold tracking-[0.12em] uppercase whitespace-nowrap transition-colors {isPresentPage ? 'text-black dark:text-white' : 'text-black/55 dark:text-white/55 hover:text-black dark:hover:text-white'}"
+          >
+            <span class="px-1.5 py-0.5 {isPresentPage ? 'bg-black text-white dark:bg-white dark:text-black' : 'group-hover:bg-black/5 dark:group-hover:bg-white/10'} transition-colors">
+              {t.nav.present}
+            </span>
+          </a>
+        </li>
       </ul>
     </div>
 
@@ -397,6 +408,13 @@
               {t.nav.resume}
             </a>
           {/if}
+          <a
+            href="/present"
+            onclick={() => (mobileMenuOpen = false)}
+            class="flex items-center justify-between px-6 py-3 font-mono text-[12px] font-bold tracking-[0.15em] uppercase transition-colors {isPresentPage ? 'bg-black/5 dark:bg-white/5 text-black dark:text-white' : 'text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white'}"
+          >
+            {t.nav.present}
+          </a>
         </div>
 
         <!-- Mobile Social & Utilities Strip -->

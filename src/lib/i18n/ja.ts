@@ -18,6 +18,7 @@ const ja: typeof en = {
     stack: '技術',
     contact: '連絡先',
     resume: '履歴書',
+    present: 'プレゼン',
     getInTouch: 'お問い合わせ',
     active: '表示中',
     toggleMenu: 'メニューを開閉',
@@ -118,6 +119,18 @@ const ja: typeof en = {
     email: 'メールを送る',
     github: 'GitHub',
     top: 'トップへ戻る'
+  },
+  present: {
+    eyebrow: 'ポートフォリオ資料',
+    title: 'プレゼンテーション',
+    start: '発表する',
+    share: 'リンクを共有',
+    copied: 'リンクをコピーしました',
+    prev: '前へ',
+    next: '次へ',
+    exit: '終了',
+    slide: 'スライド',
+    hint: '矢印キー、スペース、またはクリッカーでスライドを移動。Fで全画面、Escで終了。'
   },
   footer: {
     stripLeft: 'Harun Bahrudin // ポートフォリオ',

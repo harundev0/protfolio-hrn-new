@@ -17,6 +17,7 @@ const en = {
     stack: 'Stack',
     contact: 'Contact',
     resume: 'Resume',
+    present: 'Present',
     getInTouch: 'Get in touch',
     active: 'Active',
     toggleMenu: 'Toggle menu',
@@ -117,6 +118,18 @@ const en = {
     email: 'Email me',
     github: 'GitHub',
     top: 'Back to top'
+  },
+  present: {
+    eyebrow: 'Portfolio deck',
+    title: 'Presentation',
+    start: 'Present',
+    share: 'Share link',
+    copied: 'Link copied',
+    prev: 'Previous',
+    next: 'Next',
+    exit: 'Exit',
+    slide: 'Slide',
+    hint: 'Arrow keys, Space or a clicker move slides. F toggles full screen, Esc exits.'
   },
   footer: {
     stripLeft: 'Harun Bahrudin // Portfolio',

@@ -5,7 +5,7 @@ import { work } from '#lib/work.ts';
 // One entry per page per language, each listing all its language versions (hreflang)
 export const GET = ({ url }) => {
   const cases = work.map((s) => `/work/${s.slug}`);
-  const entries = ['/', '/about', ...cases].flatMap((path) => {
+  const entries = ['/', '/about', '/present', ...cases].flatMap((path) => {
     const links = alternates(url.origin, path)
       .map((a) => `<xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href.replace(/&/g, '&amp;')}"/>`)
       .join('');

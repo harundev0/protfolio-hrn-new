@@ -18,6 +18,7 @@ const id: typeof en = {
     stack: 'Stack',
     contact: 'Kontak',
     resume: 'Resume',
+    present: 'Presentasi',
     getInTouch: 'Hubungi saya',
     active: 'Aktif',
     toggleMenu: 'Buka/tutup menu',
@@ -118,6 +119,18 @@ const id: typeof en = {
     email: 'Kirim email',
     github: 'GitHub',
     top: 'Kembali ke atas'
+  },
+  present: {
+    eyebrow: 'Deck portfolio',
+    title: 'Presentasi',
+    start: 'Mulai presentasi',
+    share: 'Bagikan link',
+    copied: 'Link disalin',
+    prev: 'Sebelumnya',
+    next: 'Berikutnya',
+    exit: 'Keluar',
+    slide: 'Slide',
+    hint: 'Tombol panah, Spasi, atau clicker untuk pindah slide. F untuk layar penuh, Esc untuk keluar.'
   },
   footer: {
     stripLeft: 'Harun Bahrudin // Portofolio',

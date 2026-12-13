@@ -19,6 +19,7 @@ const fr: typeof en = {
     stack: 'Stack',
     contact: 'Contact',
     resume: 'CV',
+    present: 'Présenter',
     getInTouch: 'Me contacter',
     active: 'Actif',
     toggleMenu: 'Ouvrir/fermer le menu',
@@ -119,6 +120,18 @@ const fr: typeof en = {
     email: 'M’écrire',
     github: 'GitHub',
     top: 'Haut de page'
+  },
+  present: {
+    eyebrow: 'Portfolio',
+    title: 'Présentation',
+    start: 'Présenter',
+    share: 'Partager le lien',
+    copied: 'Lien copié',
+    prev: 'Précédent',
+    next: 'Suivant',
+    exit: 'Quitter',
+    slide: 'Diapositive',
+    hint: 'Flèches, Espace ou télécommande pour changer de diapositive. F pour le plein écran, Échap pour quitter.'
   },
   footer: {
     stripLeft: 'Harun Bahrudin // Portfolio',
